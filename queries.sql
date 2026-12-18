@@ -49,11 +49,20 @@ SELECT ROUND(AVG(PRIX),2) FROM plats;
 
 SELECT MIN(prix), MAX(prix) FROM plats;
 
-SELECT COUNT(*) FROM commandes;
+SELECT COUNT(*) FROM restaurants;
 
 SELECT SUM(temps_preparation / 60) FROM plats;
 
-SELECT COUNT(*) FROM plats WHERE restaurant_id == 1;
+SELECT nom,COUNT(restaurant_id) FROM plats GROUP BY nom HAVING restaurant_id = 1;
 
 -- REGROUPER -- REGROUPER -- REGROUPER 
 
+SELECT categorie, COUNT(categorie) FROM plats GROUP BY categorie;
+
+SELECT categorie, COUNT(categorie) FROM plats GROUP BY categorie ORDER BY COUNT DESC;
+
+SELECT categorie, COUNT(categorie) FROM plats GROUP BY categorie;
+
+SELECT nom,restaurant_id , COUNT(*) FROM plats GROUP BY nom,restaurant_id;
+
+SELECT nom,COUNT(restaurant_id) FROM plats GROUP BY restaurant_id HAVING COUNT(restaurant_id) >= 5;
