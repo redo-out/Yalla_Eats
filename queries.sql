@@ -38,3 +38,22 @@ SELECT * FROM plats ORDER BY nombre_commandes DESC LIMIT 5;
 SELECT * FROM plats ORDER BY prix ASC LIMIT 3;
 
 SELECT * FROM plats ORDER BY categorie::text, nom;
+
+SELECT * FROM plats ORDER BY id DESC LIMIT 10;
+
+-- CALCULER-- CALCULER-- CALCULER
+
+SELECT COUNT(*) FROM plats;
+
+SELECT ROUND(AVG(PRIX),2) FROM plats;
+
+SELECT MIN(prix), MAX(prix) FROM plats;
+
+SELECT COUNT(*) FROM commandes;
+
+SELECT SUM(temps_preparation / 60) FROM plats;
+
+SELECT COUNT(*) FROM plats WHERE restaurant_id == 1;
+
+-- REGROUPER -- REGROUPER -- REGROUPER 
+
