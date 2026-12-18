@@ -51,7 +51,7 @@ SELECT MIN(prix), MAX(prix) FROM plats;
 
 SELECT COUNT(*) FROM restaurants;
 
-SELECT SUM(temps_preparation / 60) FROM plats;
+SELECT ROUND(SUM(temps_preparation / 60.0)) FROM plats;
 
 SELECT nom,COUNT(restaurant_id) FROM plats GROUP BY nom HAVING restaurant_id = 1;
 
